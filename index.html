@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22,186 × I Love You — 117 Languages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Top-left stats HUD -->
+  <header class="hud-stats" aria-label="İstatistikler">
+    <div class="stat-block">
+      <div class="stat-label">Expressions</div>
+      <div class="stat-value">
+        <span id="expr-count">0</span>
+        <span class="stat-total">/ 22,186</span>
+      </div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Languages</div>
+      <div class="stat-value">
+        <span id="lang-count">0</span>
+        <span class="stat-total">/ 117</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bottom center poetic quote -->
+  <div id="quote-overlay" class="quote-overlay" aria-live="polite">
+    <p>Love has no language,</p>
+    <p>yet every language knows how to express it.</p>
+  </div>
+
+  <!-- Bottom-left stage indicators (clickable) -->
+  <nav class="stage-bar" aria-label="Animasyon Aşamaları">
+    <button class="stage-btn active" data-stage="bud">
+      <span class="dot"></span>bud
+    </button>
+    <button class="stage-btn" data-stage="stem">
+      <span class="dot"></span>stem
+    </button>
+    <button class="stage-btn" data-stage="bloom">
+      <span class="dot"></span>bloom
+    </button>
+    <button class="stage-btn" data-stage="quote">
+      <span class="dot"></span>quote
+    </button>
+  </nav>
+
+  <!-- Bottom-right controls -->
+  <div class="controls-bar">
+    <button id="btn-replay" class="ctrl-btn" title="Baştan oynat">↺ Replay</button>
+    <button id="btn-cinema" class="ctrl-btn active" title="Sinematik kamera turu">◉ Cinema</button>
+    <button id="btn-langs" class="ctrl-btn" title="117 dili görüntüle">☰ 117 Dil</button>
+  </div>
+
+  <!-- Subtle interaction hint -->
+  <div id="hint" class="hint">Döndürmek için sürükle · Metinleri okumak için yakınlaştır</div>
+
+  <!-- Languages modal drawer -->
+  <aside id="lang-drawer" class="lang-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>117 Dilde "Seni Seviyorum"</h2>
+      <button id="btn-close-drawer" class="close-btn" aria-label="Kapat">✕</button>
+    </div>
+    <div class="drawer-search">
+      <input id="lang-search" type="text" placeholder="Dil veya metin ara..." autocomplete="off" />
+    </div>
+    <ul id="lang-list" class="lang-list"></ul>
+  </aside>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
